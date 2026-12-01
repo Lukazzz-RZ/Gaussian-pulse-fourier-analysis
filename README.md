@@ -1,5 +1,7 @@
 # Fourier analysis of Gaussian pulse trains
 
+[![Build / numerical checks](https://github.com/Lukazzz-RZ/Gaussian-pulse-fourier-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/Lukazzz-RZ/Gaussian-pulse-fourier-analysis/actions/workflows/tests.yml)
+
 **Numerical Fourier reconstruction and convergence analysis for narrow periodic pulses.**
 
 This Python project studies how the number of harmonics needed for accurate reconstruction changes with the ratio of the period (P) to the Gaussian width (delta_t).
