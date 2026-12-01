@@ -31,7 +31,7 @@ The script measures maximum absolute error, mean squared error and relative disc
 ## Reproduce the current demonstration
 
 ```bash
-python -m pip install numpy scipy matplotlib
+python -m pip install -r requirements.txt
 python fourier_gaussian_pulse.py
 ```
 
@@ -42,3 +42,7 @@ The default configuration evaluates (P=3), (P/\delta_t=50), harmonic counts 5–
 A focused numerical-analysis project demonstrating quadrature, spectral approximation and quantitative error assessment. It is not a general-purpose signal-processing library.
 
 [Source code](fourier_gaussian_pulse.py)
+
+## Automated checks
+
+Run `python -m unittest discover -s tests -v`. The numerical tests check known analytical cases and are configured to run in [GitHub Actions](.github/workflows/tests.yml). They do not reproduce all historical figures.
