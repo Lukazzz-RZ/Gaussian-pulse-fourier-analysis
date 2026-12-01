@@ -12,4 +12,5 @@ jobs:
           python-version: "3.11"
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
-
+      - run: python fourier_gaussian_pulse.py --ratio 20 --max-terms 10 --output demo
+      - run: test -s demo/errors.csv && test -s demo/fourier_approximations.png && test -s demo/error_evolution.png
