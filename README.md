@@ -44,3 +44,7 @@ The default configuration evaluates (P=3), (P/\delta_t=50), harmonic counts 5–
 ## Verification
 
 Run `python -m unittest discover -s tests -v`. The numerical tests check known analytical cases and are configured to run in [GitHub Actions](.github/workflows/tests.yml). The workflow also verifies figure and CSV export.
+
+## Citation
+
+See [CITATION.cff](CITATION.cff) for software citation metadata.
