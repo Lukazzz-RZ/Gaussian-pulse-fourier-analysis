@@ -5,6 +5,8 @@ This script studies how the number of Fourier terms required for a good
 approximation depends on the ratio P / delta_t.
 """
 
+import argparse
+import csv
 import numpy as np
 import scipy.integrate as spi
 import matplotlib.pyplot as plt
@@ -271,14 +273,16 @@ def save_figure(fig, filename, config):
 # =============================================================================
 
 def main():
-    config = SimulationConfig(
-        ratio=50,
-        min_terms=5,
-        max_terms=30,
-        step=5,
-        error_tolerance=0.005,
-        save_figures=False
-    )
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ratio", type=float, default=50)
+    parser.add_argument("--max-terms", type=int, default=30)
+    parser.add_argument("--output", type=Path, help="Save figures and CSV; do not open a window")
+    args = parser.parse_args()
+    if args.ratio <= 0 or args.max_terms < 5:
+        parser.error("ratio must be positive and max-terms at least 5")
+    config = SimulationConfig(ratio=args.ratio, max_terms=args.max_terms,
+                              save_figures=args.output is not None,
+                              output_dir=str(args.output) if args.output else "figures")
 
     t_values, original_signal, results = analyze_fourier_approximation(config)
 
@@ -314,7 +318,16 @@ def main():
     save_figure(fig_approx, "fourier_approximations.png", config)
     save_figure(fig_error, "error_evolution.png", config)
 
-    plt.show()
+    if args.output:
+        args.output.mkdir(parents=True, exist_ok=True)
+        with (args.output / "errors.csv").open("w", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=["n_terms", "max_error", "mse", "relative_l2_error"])
+            writer.writeheader()
+            for result in results:
+                writer.writerow({key: result[key] for key in writer.fieldnames})
+        plt.close("all")
+    else:
+        plt.show()
 
 
 if __name__ == "__main__":
